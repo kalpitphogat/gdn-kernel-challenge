@@ -47,9 +47,3 @@ Add `--quick` for a faster run, or `--share-weights` on GPUs with little memory.
 | end-to-end | 5.91x | 8.65x |
 | top-1 agreement (limit 98%) | 99.2% | 99.9% |
 
-## Credits
-- `submission/gdnk_mega.cu` adapts parts of [SamuelReeder/megakernels](https://github.com/SamuelReeder/megakernels) (MIT, notice in the file).
-- Three T4 ideas follow the public report of AuraFamerCode/gdn-kernel-challenge; the code is our own.
-- The chunkwise algorithm of `gdn_prefill` is from Yang, Kautz and Hatamizadeh, *Gated Delta Networks* (ICLR 2025).
-- `conv1d_decode` follows the approach of the organizers' Triton example.
-- Built with PyTorch and Triton.
