@@ -6,14 +6,8 @@
 // carries the epoch it expects, so there is no grid barrier in the step. Every wait has a timeout (see Wait).
 // The arithmetic and the bf16 roundings are those of the batch-1 path of gdnk_backbone.py. Launched by gdnk_mega.py.
 //
-// Adapted from github.com/SamuelReeder/megakernels (qwen3.5-0.8b/csrc/megakernel.cu, MIT licence below):
-//   - the overall scheme: one block per SM, a warp that only streams weights, no grid barriers;
-//   - "flag in data" activation words (there 64-bit epoch|fp32, here 32-bit epoch|bf16; 64-bit words for attention partials);
-//   - swz(): swizzled GEMV input vectors in shared memory; deq4(): bytes to floats with PRMT and one subtraction;
-//   - block_slice() and keeping the residual rows a block owns in shared memory.
-// Written for this project: the prefetch warp without TMA (cp.async / prefetch.L2 instead of a shared-memory ring), the GEMV
-// loop, the convolution inside the projection, the recurrence with deferred state writes, attention with its two-level
-// merge, and the timeout and error path.
+// Adapted from github.com/SamuelReeder/megakernels (MIT, notice below): one block per SM with a weight-streaming warp and no
+// grid barriers, "flag in data" activation words, swz(), deq4(), block_slice(); the rest was written for this project.
 //
 // MIT License. Copyright (c) 2026 Samuel Reeder
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
